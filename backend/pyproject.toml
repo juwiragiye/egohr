@@ -8,8 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
     "fastapi[standard]>=0.165.0",
+    "greenlet>=3.5.6",
     "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
 ]
 
 [project.scripts]
@@ -26,6 +30,7 @@ package = false
 dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
@@ -52,6 +57,10 @@ indent-style = "space"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-v"
+asyncio_mode = "auto"
+markers = [
+    "integration: tests requiring external services",
+]
 
 [tool.coverage.run]
 source = ["app"]
